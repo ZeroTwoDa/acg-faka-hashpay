@@ -13,18 +13,12 @@ class Pay extends Base
     public function trade(): PayEntity
     {
         try {
-            $callbackUrl = (string)($this->config['callback_url'] ?? '');
-            if ($callbackUrl === '') {
-                throw new \RuntimeException('HashPay 回调地址未配置，请在支付接口后台填写');
-            }
-
             $client = new HashPayClient($this->config);
             $result = $client->createOrder(
                 $this->tradeNo,
                 $this->amount,
                 'CNY',
-                (string)($this->config['description'] ?? 'Order') . ' ' . $this->tradeNo,
-                $callbackUrl
+                (string)($this->config['description'] ?? 'Order') . ' ' . $this->tradeNo
             );
 
             $checkoutUrl = trim((string)($result['checkoutUrl'] ?? ''));
